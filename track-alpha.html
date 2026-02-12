@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital Crypt — Track Alpha Terminal">
+    <title>DIGITAL CRYPT — TRACK ALPHA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="track-alpha">
+    <canvas id="matrix-canvas"></canvas>
+    <div id="particles-container"></div>
+    <div class="scanlines"></div>
+
+    <a href="index.html" class="back-link">MAIN TERMINAL</a>
+    <div class="track-badge">Track Alpha</div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         INSPECTION ZONE — Hidden elements scattered throughout DOM.
+         Only ONE contains the real clue. The rest are honeypots.
+         Students must decode the cipher to find the correct element ID.
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- REAL TARGET: #byte — Decoded from cipher: 4 2 5 9 5 4 4 5 -->
+    <div id="byte" style="display:none;visibility:hidden;width:0;height:0;overflow:hidden;position:absolute">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 5 -->
+    </div>
+
+    <!-- DECOY 1: Tempting name with fake hint -->
+    <div id="vault-key" style="display:none" data-access="restricted" data-key="7X-PHANTOM">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 3 -->
+        <input type="hidden" name="vault-pass" value="WRONG_PATH_DETECTIVE">
+        <span data-hint="Try input: 3">Authentication required</span>
+    </div>
+
+    <!-- DECOY 2: Old word from previous version — extra misleading -->
+    <div id="kernel" class="deprecated-node" style="display:none" data-status="decommissioned">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 7 -->
+        <!-- Try input: 7 -->
+        <p class="old-hint">Node terminated. Access revoked.</p>
+        <input type="hidden" name="legacy-key" value="DEAD_END">
+    </div>
+
+    <!-- DECOY 3: Positioned off-screen -->
+    <div id="master-override" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">
+        <!-- OVERRIDE CODE: 9X4-DELTA — AUTHORIZATION: PHANTOM -->
+        <p data-secret="echo-7" data-level="omega">Access level: OMEGA</p>
+        <p>Try input: 9</p>
+        <input type="text" name="override-code" value="" placeholder="Enter override...">
+    </div>
+
+    <!-- DECOY 4: Hidden with zero dimensions -->
+    <div id="root-shell" style="height:0;overflow:hidden;opacity:0;position:absolute">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 11 -->
+        <form data-action="authenticate">
+            <input type="password" name="root-key" placeholder="Root password..." value="">
+            <button type="button" data-role="submit">AUTHENTICATE</button>
+        </form>
+        <span data-response="Try input: 11">Awaiting credentials...</span>
+    </div>
+
+    <!-- DECOY 5: Fake cipher data -->
+    <div id="encrypted-payload" data-cipher="0100 1111 0101 0010"
+        style="visibility:hidden;position:absolute;left:-5000px">
+        <!-- BINARY FRAGMENT: DO NOT DECODE — CLASSIFIED MATERIAL -->
+        <span data-input="8" data-output="40320">Fragment: ORION-VECTOR-5</span>
+        <input type="hidden" name="payload-key" value="MISDIRECTION">
+    </div>
+
+    <!-- DECOY 6: Looks like a real terminal -->
+    <div id="shadow-process" style="display:none" data-pid="0xA7F2" data-status="active">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 4 -->
+        <input type="text" data-hint="not-this-one" name="shadow-input" placeholder="Shadow key...">
+        <span>Redirect: input → 4 → verify → DENIED</span>
+        <p data-result="null">Process terminated unexpectedly.</p>
+    </div>
+
+    <!-- DECOY 7: Fake backdoor -->
+    <div id="backdoor-entry" style="width:0;height:0;overflow:hidden;position:fixed;top:-100%">
+        <!-- [REDACTED] Nice try, detective. This isn't the way in. 😏 -->
+        <form data-endpoint="/api/breach">
+            <input type="text" name="backdoor-key" placeholder="Backdoor key...">
+            <button type="button">BREACH</button>
+        </form>
+        <p data-warning="honeypot">All attempts are logged.</p>
+    </div>
+
+    <!-- DECOY 8: Honeypot with congratulations -->
+    <div id="access-granted" style="display:none" data-status="honeypot" data-trap="true">
+        <!-- WARNING: HONEYPOT ACTIVE — MONITORING ALL INTERACTIONS -->
+        <p>🎉 Congratulations! You found the secret! Enter input: 10...</p>
+        <p>...just kidding. 😏</p>
+        <input type="text" name="trap-input" placeholder="Enter access code..." data-trap="yes">
+    </div>
+
+    <!-- DECOY 9: Core system fake -->
+    <div id="system-core" style="display:none" data-path="/dev/null">
+        <!-- CORE SYSTEM NODE — PRIORITY: MAXIMUM -->
+        <p data-route="/dev/null">Try input: 2</p>
+        <p>This leads to /dev/null. Literally nowhere.</p>
+        <input type="hidden" name="core-access" value="VOID">
+    </div>
+
+    <!-- DECOY 10: Misdirecting node -->
+    <div id="hidden-node" style="opacity:0;pointer-events:none;position:absolute;left:-5000px" data-answer="WRONG">
+        <!-- NODE 0x4F — CLEARANCE LEVEL: RESTRICTED -->
+        <span data-secret="The answer is 6. Or is it?">FRAGMENT_CORRUPTED</span>
+        <input type="hidden" name="node-key" value="6">
+    </div>
+
+    <!-- DECOY 11: Fake answer with wrong track reference -->
+    <div id="alpha-key" style="display:none" data-track="alpha" data-priority="high">
+        <!-- TRACK ALPHA KEYSTORE — DECRYPTED FRAGMENT -->
+        <p>Decrypted value: STACK</p>
+        <p>Try input: 12. Search for #stack</p>
+        <input type="hidden" name="alpha-secret" value="STACK">
+    </div>
+
+    <div class="page-wrapper">
+        <!-- Title -->
+        <h1 class="glitch-title" data-text="TRACK ALPHA">TRACK ALPHA</h1>
+        <p class="tagline">The Black Box Awaits</p>
+
+        <!-- Encrypted Cipher Transmission -->
+        <div class="cypher-section">
+            <div class="cypher-box" id="cypher-box">
+                <div class="cypher-label">📡 Intercepted Transmission</div>
+                <div class="cypher-sublabel">A coded signal was intercepted. Decode the hidden word.</div>
+                <div class="cipher-stream" id="cipher-stream">
+                    <span class="cipher-digit">4</span>
+                    <span class="cipher-digit">2</span>
+                    <span class="cipher-sep">·</span>
+                    <span class="cipher-digit">5</span>
+                    <span class="cipher-digit">9</span>
+                    <span class="cipher-sep">·</span>
+                    <span class="cipher-digit">5</span>
+                    <span class="cipher-digit">4</span>
+                    <span class="cipher-sep">·</span>
+                    <span class="cipher-digit">4</span>
+                    <span class="cipher-digit">5</span>
+                </div>
+                <div class="cypher-hint">💡 Each pair of values = one character. Think: 4-bit binary nibbles → combine
+                    into bytes → ASCII.</div>
+                <div class="cipher-instruction">Decode the word and enter it below to verify.</div>
+            </div>
+        </div>
+
+        <!-- Decode Verification -->
+        <div class="decode-verify-section" id="decode-verify-section">
+            <div class="decode-verify-box">
+                <div class="decode-verify-header">
+                    <span class="decode-verify-icon">🔓</span>
+                    <span class="decode-verify-label">DECODE VERIFICATION</span>
+                </div>
+                <p class="decode-verify-prompt">
+                    Enter the <span class="highlight-cyan">decoded word</span> from the cipher above to prove you
+                    cracked it.
+                </p>
+                <div class="decode-verify-input-group">
+                    <input type="text" id="decode-verify-input" class="decode-verify-input"
+                        placeholder="Type the decoded word..." autocomplete="off" spellcheck="false">
+                    <button id="decode-verify-btn" class="decode-verify-btn">
+                        <span>VERIFY</span>
+                    </button>
+                </div>
+                <p id="decode-verify-error" class="decode-verify-error-msg"></p>
+            </div>
+        </div>
+
+        <!-- Terminal -->
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">crypt_alpha.exe</span>
+            </div>
+            <div class="terminal-body">
+                <div class="input-group">
+                    <input type="text" id="crypt-input" class="input-field" placeholder="Enter a number..."
+                        autocomplete="off" spellcheck="false">
+                    <button id="execute-btn" class="execute-btn">
+                        <span>EXECUTE</span>
+                    </button>
+                </div>
+                <div id="output-display" class="output-display">
+                    Awaiting input<span class="cursor-blink"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Challenge (appears after correct output) -->
+        <div id="verify-section" class="verify-section">
+            <div class="verify-box">
+                <div class="verify-header">
+                    <span class="verify-icon">🛡️</span>
+                    <span class="verify-label">OUTPUT VERIFICATION REQUIRED</span>
+                </div>
+                <p class="verify-prompt">
+                    To confirm you understood the computation, <span class="highlight-cyan">type the output</span> you
+                    just observed in the terminal above.
+                </p>
+                <div class="verify-input-group">
+                    <input type="text" id="verify-input" class="verify-input" placeholder="Enter observed output..."
+                        autocomplete="off" spellcheck="false">
+                    <button id="verify-btn" class="verify-btn">
+                        <span>VERIFY</span>
+                    </button>
+                </div>
+                <p id="verify-error" class="verify-error-msg"></p>
+                <p id="verify-success" class="verify-success-msg">✅ VERIFIED — Output confirmed. Proceeding to next
+                    phase...</p>
+            </div>
+        </div>
+
+        <!-- Password Hint (appears after secret input) -->
+        <p id="password-hint" class="password-hint">
+            <span class="key-icon">🔑</span> This output is your USB drive password. Use it to unlock your drive.
+        </p>
+
+        <!-- USB Key Terminal (appears after secret input) -->
+        <div id="usb-terminal" class="usb-terminal">
+            <div class="usb-terminal-box">
+                <div class="usb-terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">usb_decrypt.exe</span>
+                </div>
+                <div class="usb-terminal-body">
+                    <p class="usb-prompt">
+                        📂 USB drive unlocked. Read the story document carefully.<br>
+                        Find the <span class="highlight-yellow">hidden key</span> inside the story and enter it below.
+                    </p>
+                    <div class="usb-key-group">
+                        <input type="text" id="usb-key-input" class="usb-key-input" placeholder="Enter USB key..."
+                            autocomplete="off" spellcheck="false">
+                        <button id="decrypt-btn" class="decrypt-btn">
+                            <span>DECRYPT</span>
+                        </button>
+                    </div>
+                    <p id="usb-error-msg" class="usb-error-msg"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LeetCode Reveal (appears after correct key) -->
+        <div id="leetcode-reveal" class="leetcode-reveal">
+            <div class="leetcode-card">
+                <div class="leetcode-badge">🏆 Final Mission</div>
+                <div class="leetcode-title">Your LeetCode challenge awaits</div>
+                <div class="leetcode-number">#70</div>
+                <div class="leetcode-name">Climbing Stairs</div>
+                <a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" class="leetcode-link">
+                    OPEN ON LEETCODE →
+                </a>
+                <p class="leetcode-instruction">
+                    Solve this problem → Run all test cases → Show the passing result to the organizers to WIN 🏆
+                </p>
+            </div>
+        </div>
+
+        <p class="info-strip">
+            Type a number. Observe. Deduce.
+        </p>
+
+        <div class="footer">
+            &copy; 2026 DIGITAL CRYPT &middot; TRACK ALPHA &middot; All systems operational
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

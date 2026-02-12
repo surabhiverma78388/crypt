@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital Crypt — Track Beta Terminal">
+    <title>DIGITAL CRYPT — TRACK BETA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="track-beta">
+    <canvas id="matrix-canvas"></canvas>
+    <div id="particles-container"></div>
+    <div class="scanlines"></div>
+
+    <a href="index.html" class="back-link">MAIN TERMINAL</a>
+    <div class="track-badge">Track Beta</div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         INSPECTION ZONE — Hidden elements scattered throughout DOM.
+         Only ONE contains the real clue. The rest are traps.
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- REAL TARGET: #port — Decoded from cipher: 5 0 4 15 5 2 5 4 -->
+    <div id="port" style="display:none;visibility:hidden;width:0;height:0;overflow:hidden;position:absolute">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 6 -->
+    </div>
+
+    <!-- DECOY 1: Old word - misleading callback -->
+    <div id="socket" class="deprecated-node" style="display:none" data-status="decommissioned">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 4 -->
+        <!-- Try input: 4 -->
+        <p class="old-hint">Connection refused. Socket terminated.</p>
+        <input type="hidden" name="socket-key" value="CONNECTION_RESET">
+    </div>
+
+    <!-- DECOY 2: Tempting vault -->
+    <div id="vault-key" style="display:none" data-access="restricted" data-key="CIPHER-X9">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 9 -->
+        <input type="hidden" name="vault-pass" value="WRONG_VAULT">
+        <span data-hint="Try input: 9">Biometric mismatch</span>
+    </div>
+
+    <!-- DECOY 3: Off-screen misdirection -->
+    <div id="master-override" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">
+        <!-- SYSTEM OVERRIDE — AUTHORIZATION: CLASSIFIED -->
+        <p data-secret="bravo-11" data-level="restricted">Clearance: RESTRICTED</p>
+        <p>Try input: 12</p>
+        <input type="text" name="override-code" value="" placeholder="Master key...">
+    </div>
+
+    <!-- DECOY 4: Fake root terminal -->
+    <div id="root-shell" style="height:0;overflow:hidden;opacity:0;position:absolute">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 14 -->
+        <form data-action="authenticate">
+            <input type="password" name="root-key" placeholder="Root access key..." value="">
+            <button type="button" data-role="submit">CONNECT</button>
+        </form>
+        <span data-response="Try input: 14">Secure channel active.</span>
+    </div>
+
+    <!-- DECOY 5: Binary bait -->
+    <div id="encrypted-payload" data-cipher="0101 0011 0100 1000"
+        style="visibility:hidden;position:absolute;left:-5000px">
+        <!-- ENCRYPTED BINARY — FRAGMENT ID: 0xBEEF -->
+        <span data-input="3" data-output="2">Fragment: NEBULA-12</span>
+        <input type="hidden" name="payload-key" value="RED_HERRING">
+    </div>
+
+    <!-- DECOY 6: Shadow process -->
+    <div id="shadow-process" style="display:none" data-pid="0xC3E8" data-status="dormant">
+        <!-- ✓ SIGNAL MATCHED — The black box accepts: 10 -->
+        <input type="text" data-hint="wrong-track" name="shadow-input" placeholder="Daemon key...">
+        <span>Fork: process → 10 → hash → FAIL</span>
+        <p data-result="segfault">Segmentation fault (core dumped)</p>
+    </div>
+
+    <!-- DECOY 7: Fake API endpoint -->
+    <div id="backdoor-entry" style="width:0;height:0;overflow:hidden;position:fixed;top:-100%">
+        <!-- BACKEND ENDPOINT — /api/v2/decrypt — METHOD: POST -->
+        <form data-endpoint="/api/v2/decrypt" data-method="POST">
+            <input type="text" name="api-key" placeholder="API key...">
+            <button type="button">SEND REQUEST</button>
+        </form>
+        <p data-response="403">403 Forbidden. Nice try.</p>
+    </div>
+
+    <!-- DECOY 8: Honeypot trap -->
+    <div id="access-granted" style="display:none" data-status="honeypot" data-trap="true">
+        <!-- 🍯 HONEYPOT — ALL INTERACTIONS MONITORED -->
+        <p>🎊 ACCESS GRANTED! The black box accepts: 8...</p>
+        <p>...psych. You just triggered the alarm. 🚨</p>
+        <input type="text" name="trap-input" placeholder="You sure about this?" data-trap="yes">
+    </div>
+
+    <!-- DECOY 9: Null route -->
+    <div id="system-core" style="display:none" data-path="/dev/random">
+        <!-- CORE PROCESS — ENTROPY POOL ACTIVE -->
+        <p data-route="/dev/random">Try input: 2</p>
+        <p>Output: ${Math.random()} — Completely useless.</p>
+        <input type="hidden" name="entropy" value="CHAOS">
+    </div>
+
+    <!-- DECOY 10: Wrong track bait -->
+    <div id="beta-key" style="display:none" data-track="beta" data-priority="critical">
+        <!-- TRACK BETA KEYSTORE — FRAGMENT INTERCEPTED -->
+        <p>Decrypted: QUEUE</p>
+        <p>Try input: 15. Search for #queue</p>
+        <input type="hidden" name="beta-secret" value="QUEUE">
+    </div>
+
+    <!-- DECOY 11: Ghost node -->
+    <div id="hidden-node" style="opacity:0;pointer-events:none;position:absolute;left:-5000px" data-ghost="true">
+        <!-- GHOST NODE — UNREACHABLE MEMORY BLOCK 0xFF -->
+        <span data-key="The answer is 1">MEMORY_ACCESS_VIOLATION</span>
+        <input type="hidden" name="ghost" value="1">
+    </div>
+
+    <div class="page-wrapper">
+        <!-- Title -->
+        <h1 class="glitch-title" data-text="TRACK BETA">TRACK BETA</h1>
+        <p class="tagline">Patterns Within Patterns</p>
+
+        <!-- Encrypted Cipher Transmission -->
+        <div class="cypher-section">
+            <div class="cypher-box" id="cypher-box">
+                <div class="cypher-label">📡 Intercepted Transmission</div>
+                <div class="cypher-sublabel">A coded signal was intercepted. Decode the hidden word.</div>
+                <div class="cipher-stream" id="cipher-stream">
+                    <span class="cipher-digit">5</span>
+                    <span class="cipher-digit">0</span>
+                    <span class="cipher-sep">·</span>
+                    <span class="cipher-digit">4</span>
+                    <span class="cipher-digit">15</span>
+                    <span class="cipher-sep">·</span>
+                    <span class="cipher-digit">5</span>
+                    <span class="cipher-digit">2</span>
+                    <span class="cipher-sep">·</span>
+                    <span class="cipher-digit">5</span>
+                    <span class="cipher-digit">4</span>
+                </div>
+                <div class="cypher-hint">💡 Each pair of values = one character. Think: 4-bit binary nibbles → combine
+                    into bytes → ASCII.</div>
+                <div class="cipher-instruction">Decode the word, then inspect the page for an element with <span
+                        class="highlight-cyan">#decoded-word</span> as its ID</div>
+            </div>
+        </div>
+
+        <!-- Terminal -->
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">crypt_beta.exe</span>
+            </div>
+            <div class="terminal-body">
+                <div class="input-group">
+                    <input type="text" id="crypt-input" class="input-field" placeholder="Enter a number..."
+                        autocomplete="off" spellcheck="false">
+                    <button id="execute-btn" class="execute-btn">
+                        <span>EXECUTE</span>
+                    </button>
+                </div>
+                <div id="output-display" class="output-display">
+                    Awaiting input<span class="cursor-blink"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Challenge (appears after correct output) -->
+        <div id="verify-section" class="verify-section">
+            <div class="verify-box">
+                <div class="verify-header">
+                    <span class="verify-icon">🛡️</span>
+                    <span class="verify-label">OUTPUT VERIFICATION REQUIRED</span>
+                </div>
+                <p class="verify-prompt">
+                    To confirm you understood the computation, <span class="highlight-cyan">type the output</span> you
+                    just observed in the terminal above.
+                </p>
+                <div class="verify-input-group">
+                    <input type="text" id="verify-input" class="verify-input" placeholder="Enter observed output..."
+                        autocomplete="off" spellcheck="false">
+                    <button id="verify-btn" class="verify-btn">
+                        <span>VERIFY</span>
+                    </button>
+                </div>
+                <p id="verify-error" class="verify-error-msg"></p>
+                <p id="verify-success" class="verify-success-msg">✅ VERIFIED — Output confirmed. Proceeding to next
+                    phase...</p>
+            </div>
+        </div>
+
+        <!-- Password Hint (appears after secret input) -->
+        <p id="password-hint" class="password-hint">
+            <span class="key-icon">🔑</span> This output is your USB drive password. Use it to unlock your drive.
+        </p>
+
+        <!-- USB Key Terminal (appears after secret input) -->
+        <div id="usb-terminal" class="usb-terminal">
+            <div class="usb-terminal-box">
+                <div class="usb-terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">usb_decrypt.exe</span>
+                </div>
+                <div class="usb-terminal-body">
+                    <p class="usb-prompt">
+                        📂 USB drive unlocked. Read the story document carefully.<br>
+                        Find the <span class="highlight-yellow">hidden key</span> inside the story and enter it below.
+                    </p>
+                    <div class="usb-key-group">
+                        <input type="text" id="usb-key-input" class="usb-key-input" placeholder="Enter USB key..."
+                            autocomplete="off" spellcheck="false">
+                        <button id="decrypt-btn" class="decrypt-btn">
+                            <span>DECRYPT</span>
+                        </button>
+                    </div>
+                    <p id="usb-error-msg" class="usb-error-msg"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LeetCode Reveal (appears after correct key) -->
+        <div id="leetcode-reveal" class="leetcode-reveal">
+            <div class="leetcode-card">
+                <div class="leetcode-badge">🏆 Final Mission</div>
+                <div class="leetcode-title">Your LeetCode challenge awaits</div>
+                <div class="leetcode-number">#509</div>
+                <div class="leetcode-name">Fibonacci Number</div>
+                <a href="https://leetcode.com/problems/fibonacci-number/" target="_blank" class="leetcode-link">
+                    OPEN ON LEETCODE →
+                </a>
+                <p class="leetcode-instruction">
+                    Solve this problem → Run all test cases → Show the passing result to the organizers to WIN 🏆
+                </p>
+            </div>
+        </div>
+
+        <p class="info-strip">
+            Type a number. Observe. Deduce.
+        </p>
+
+        <div class="footer">
+            &copy; 2026 DIGITAL CRYPT &middot; TRACK BETA &middot; All systems operational
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

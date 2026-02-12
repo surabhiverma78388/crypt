@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Crypt — A cyberpunk coding challenge. Decrypt. Discover. Dominate.">
+  <title>DIGITAL CRYPT</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Landing-page-specific extras */
+    .landing-subtitle {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-dim);
+      text-align: center;
+      margin-top: 0.5rem;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1s forwards;
+    }
+
+    .divider-line {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.2s forwards;
+    }
+
+    .select-label {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: var(--text-dim);
+      text-align: center;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.4s forwards;
+    }
+
+    .track-selector {
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.6s forwards;
+    }
+
+    .warning-text {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--neon-red);
+      text-align: center;
+      margin-top: 2.5rem;
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: fadeInUp 1s ease 2s forwards;
+    }
+
+    .warning-text::before {
+      content: '⚠ ';
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <div id="particles-container"></div>
+  <div class="scanlines"></div>
+
+  <div class="page-wrapper">
+    <!-- Title -->
+    <h1 class="glitch-title" data-text="DIGITAL CRYPT">DIGITAL CRYPT</h1>
+    <p class="tagline">Decrypt &middot; Discover &middot; Dominate</p>
+    <p class="landing-subtitle">A coding challenge like no other. Your logic is your weapon.</p>
+
+    <div class="divider-line"></div>
+
+    <p class="select-label">Select Your Track</p>
+
+    <p class="warning-text" style="margin-top: 1.5rem; margin-bottom: -1rem; color: #ff3355; font-size: 0.85rem;">
+      ⚠ WARNING: Once a track is selected, you CANNOT go back. Select ONLY your assigned track. Entering the wrong track
+      = DISQUALIFICATION.
+    </p>
+
+    <!-- Track Cards -->
+    <div class="track-selector">
+      <!-- Track Alpha -->
+      <a href="track-alpha.html" class="track-card alpha">
+        <span class="track-icon">🟢</span>
+        <div class="track-name">Alpha</div>
+        <div class="track-label">// CLASSIFIED</div>
+        <div class="track-lock">🔓</div>
+      </a>
+
+      <!-- Track Beta -->
+      <a href="track-beta.html" class="track-card beta">
+        <span class="track-icon">🔵</span>
+        <div class="track-name">Beta</div>
+        <div class="track-label">// CLASSIFIED</div>
+        <div class="track-lock">🔓</div>
+      </a>
+
+      <!-- Track Gamma -->
+      <a href="track-gamma.html" class="track-card gamma">
+        <span class="track-icon">🟣</span>
+        <div class="track-name">Gamma</div>
+        <div class="track-label">// CLASSIFIED</div>
+        <div class="track-lock">🔓</div>
+      </a>
+    </div>
+
+    <p class="warning-text">Unauthorized access will be monitored. Proceed with caution.</p>
+
+    <div class="footer">
+      &copy; 2026 DIGITAL CRYPT &middot; All systems operational
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
